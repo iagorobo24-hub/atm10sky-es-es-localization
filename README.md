@@ -37,7 +37,7 @@ Este repositorio contiene `es_es.snbt`, el archivo de idioma de FTB Quests para 
 
 > [!IMPORTANT]
 > Esta traducción es un trabajo comunitario y no está afiliada a All The Mods. No ha sido revisada ni aprobada por el equipo de ATM.  
-> Issue abierto en el repositorio oficial: [AllTheMods/All-the-mods-10-Sky#1075](https://github.com/AllTheMods/All-the-mods-10-Sky/issues/1075).
+> Referencia histórica en el repositorio oficial (issue cerrado el 26 de octubre de 2026; el cierre no equivale por sí solo a aprobación de esta candidata): [AllTheMods/All-the-mods-10-Sky#1075](https://github.com/AllTheMods/All-the-mods-10-Sky/issues/1075).
 
 ---
 
@@ -150,18 +150,32 @@ Son capturas **reales** del cliente de Minecraft con ATM10: To the Sky v2.0.7 y 
 
 ## 📥 Cómo instalar y jugar
 
-1. Descarga [`es_es.snbt`](es_es.snbt) de este repositorio.
-2. Cierra Minecraft y CurseForge.
-3. **Haz una copia de seguridad.** Ve a la carpeta de tu instancia:  
-   `curseforge\minecraft\Instances\All the Mods 10 To the Sky   ATM10SKY\config\ftbquests\quests\lang\`  
+1. Comprueba que tu instancia es **ATM10: To the Sky v2.0.7** (Minecraft 1.21.1 / NeoForge). No se garantiza compatibilidad con otras versiones del pack.
+2. Descarga [`es_es.snbt`](es_es.snbt) de este repositorio.
+3. Cierra Minecraft y CurseForge.
+4. **Haz una copia de seguridad.** Ve a la carpeta de tu instancia:
+   `<instancia>/config/ftbquests/quests/lang/`
    y copia tu `es_es.snbt` actual con otro nombre (por ejemplo `es_es.snbt.backup`).
-4. Pega el `es_es.snbt` descargado en esa carpeta, reemplazando el anterior.
-5. Abre el juego y elige **Español (España)** en *Opciones → Idioma*.
+5. Pega el `es_es.snbt` descargado en esa carpeta, reemplazando el anterior.
+6. Abre el juego y elige **Español (España)** en *Opciones → Idioma*.
 
-Para volver atrás, restaura la copia de seguridad.
+Para volver atrás, cierra el juego y restaura la copia de seguridad. Si no ves las misiones traducidas, comprueba la instancia, la versión, la ruta `config/ftbquests/quests/lang/es_es.snbt` y el idioma seleccionado; no sobreescribas otros archivos. En una actualización del modpack, conserva su nueva configuración y revisa compatibilidad antes de reinstalar la traducción.
 
 > [!TIP]
 > Descarga el archivo con el botón «Raw» o «Download raw file». Si lo copias a mano, asegúrate de guardarlo como UTF-8.
+
+---
+
+## Verificar la descarga (opcional)
+
+Con Python 3.10+ y desde el repositorio:
+
+```bash
+python scripts/check_translation.py
+python -m unittest discover -s scripts -p "test_*.py"
+```
+
+La primera orden comprueba SHA-256 normalizando CRLF/LF y las **6.599 claves top-level únicas** de la candidata 191 (6.462 claves del inglés y 137 conservadas solo en español, según el informe histórico). También acepta una ruta local del archivo descargado como argumento. No modifica archivos. Esto acredita la identidad del artefacto existente, no reejecuta el validador SNBT histórico, no compara con el inglés (no se incluye aquí) ni añade una nueva validación dentro de Minecraft.
 
 ---
 
@@ -171,6 +185,7 @@ Para volver atrás, restaura la copia de seguridad.
 ├── es_es.snbt                 # Archivo de idioma (candidata 191)
 ├── README.md                  # Este documento
 ├── AUDIT_REPORT.md            # Informe técnico: qué se comprobó, cómo y con qué límites
+├── scripts/                  # Verificación independiente de integridad del artefacto
 └── screenshots/               # Capturas reales del cliente de pruebas (candidatas 183–190)
 ```
 
@@ -178,5 +193,5 @@ Para volver atrás, restaura la copia de seguridad.
 
 <div align="center">
   <sub>Traducción y revisión por <b>Iago Roibas</b> (@iagorobo24-hub), con asistencia de IA para redacción y validación.</sub><br>
-  <sub><i>All The Mods y FTB Quests son marcas de sus respectivos creadores. Proyecto comunitario sin ánimo de lucro.</i></sub>
+  <sub><i>All The Mods y FTB Quests son marcas de sus respectivos creadores. Proyecto comunitario sin ánimo de lucro. La licencia o autorización de redistribución del contenido de origen no se establece por este repositorio; no se concede una licencia general sobre ese contenido.</i></sub>
 </div>
